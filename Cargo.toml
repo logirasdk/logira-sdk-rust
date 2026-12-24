@@ -1,0 +1,21 @@
+[package]
+name = "logira-sdk"
+version = "0.1.0"
+edition = "2021"
+description = "Official Rust SDK for the Logira structured logging platform"
+license = "MIT"
+repository = "https://github.com/logirasdk/logira-sdk-rust"
+homepage = "https://logirasdk.com"
+rust-version = "1.70"
+keywords = ["logging", "structured-logging", "observability", "logira"]
+categories = ["development-tools::debugging"]
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "signal"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hostname = "0.4"
+
+[[example]]
+name = "consume_test"
